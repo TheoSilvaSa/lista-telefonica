@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { PanelModule } from "primeng/panel";
 import { InputTextModule } from "primeng/inputtext";
 import { FormsModule } from "@angular/forms";
-import { ButtonModule } from "primeng/button"; // Corrigido de "Button" para "ButtonModule"
+import { ButtonModule } from "primeng/button";
 import { NgIf } from "@angular/common";
-import { ContatoService } from "../../services/contato.service"; // Caminho ajustado
+import { ContatoService } from "../../services/contato.service";
 
 @Component({
   selector: 'app-home',
@@ -15,23 +16,24 @@ import { ContatoService } from "../../services/contato.service"; // Caminho ajus
     FormsModule,
     ButtonModule,
     NgIf
-  ], // [cite: 66]
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
+
   labelNovoContato: string = "Salvar";
   nome: string = '';
   telefone: string = '';
 
-  constructor(private contatoService: ContatoService) {}
+  constructor(private contatoService: ContatoService, private router: Router) {}
 
   novoContato(): void {
-    console.log(`Nome: ${this.nome}`);
-    console.log(`Telefone: ${this.telefone}`);
+    this.contatoService.add({
+      nome: this.nome,
+      telefone: this.telefone
+    });
 
-    this.contatoService.add({ nome: this.nome, telefone: this.telefone });
-
-    console.log(this.contatoService.findAll());
+    this.router.navigate(['/lista']);
   }
 }

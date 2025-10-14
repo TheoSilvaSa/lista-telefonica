@@ -28,4 +28,8 @@ export class ContatoService {
   private proximoId(): number {
     return this.id++;
   }
+
+  findById(id: number): Contato | undefined {
+    return this.listaContatos.find(contato => contato.id === id);
+  }
 }
